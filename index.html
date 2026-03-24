@@ -1,15 +1,502 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>小王子情感星球</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="./assets/index-DlO2BVCX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-JF9S8PYb.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小王子情感星球 | 用心灵看世界</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- 鼠标跟随光效 -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+    
+    <!-- 加载动画 -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">🌹</div>
+            <div class="loader-text">小王子情感星球</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">
+                <span class="logo-rose">🌹</span>
+                <span class="logo-text">小王子情感星球</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;" data-text="首页">首页</a></li>
+                <li><a href="#" onclick="showPage('novels'); return false;" data-text="情感小说">情感小说</a></li>
+                <li><a href="#" onclick="showPage('movies'); return false;" data-text="电影赏评">电影赏评</a></li>
+                <li><a href="#" onclick="showPage('literature'); return false;" data-text="文学品读">文学品读</a></li>
+                <li><a href="#" onclick="showPage('fables'); return false;" data-text="寓言童话">寓言童话</a></li>
+            </ul>
+            <a href="https://mp.weixin.qq.com" target="_blank" class="nav-cta">
+                <span>关注公众号</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <main id="page-home" class="page active">
+        <!-- 英雄区域 -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <div class="gradient-bg"></div>
+                <div class="floating-lights">
+                    <div class="light light-1"></div>
+                    <div class="light light-2"></div>
+                    <div class="light light-3"></div>
+                </div>
+                <div class="grid-overlay"></div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-image animate-fade-in">
+                    <img src="images/prince-planet.jpg" alt="小王子与星球" class="hero-img">
+                    <div class="image-glow"></div>
+                </div>
+                
+                <div class="hero-text">
+                    <h1 class="hero-title animate-slide-up delay-1">
+                        <span class="title-line-1">小王子</span>
+                        <span class="title-line-2">情感星球</span>
+                    </h1>
+                    
+                    <p class="hero-quote animate-fade-in delay-2">
+                        "只有用心灵才能看得清事物本质，<br>真正重要的东西是肉眼无法看见的。"
+                    </p>
+                    
+                    <p class="hero-description animate-fade-in delay-3">
+                        细腻治愈系情感故事，带你走进心灵的星空。<br>
+                        每一篇故事，都是一次心灵的旅行。
+                    </p>
+                    
+                    <div class="hero-cta animate-fade-in delay-4">
+                        <a href="https://mp.weixin.qq.com" target="_blank" class="btn btn-primary">
+                            <span class="btn-text">关注公众号</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                        <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})" class="btn btn-outline">
+                            <span class="btn-text">探索故事</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>向下探索</span>
+            </div>
+        </section>
+
+        <!-- 分类区域 -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2 class="section-title">故事分类</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card" onclick="showPage('novels')">
+                        <div class="category-image">
+                            <img src="images/magic-rose.jpg" alt="情感小说">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <div class="category-icon">📖</div>
+                            <h3 class="category-title">情感小说</h3>
+                            <p class="category-desc">细腻走心的情感故事，温暖每一个孤独的灵魂</p>
+                            <span class="category-link">进入 →</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="category-card" onclick="showPage('movies')">
+                        <div class="category-image">
+                            <img src="images/prince-flying.jpg" alt="电影赏评">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <div class="category-icon">🎬</div>
+                            <h3 class="category-title">电影赏评</h3>
+                            <p class="category-desc">用小王子的视角，重新解读经典情感电影</p>
+                            <span class="category-link">进入 →</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="category-card" onclick="showPage('literature')">
+                        <div class="category-image">
+                            <img src="images/fox-stars.jpg" alt="文学品读">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <div class="category-icon">📚</div>
+                            <h3 class="category-title">文学品读</h3>
+                            <p class="category-desc">品味经典文学作品中的情感哲思</p>
+                            <span class="category-link">进入 →</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="category-card" onclick="showPage('fables')">
+                        <div class="category-image">
+                            <img src="images/prince-planet.jpg" alt="寓言童话">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <div class="category-icon">✨</div>
+                            <h3 class="category-title">寓言童话</h3>
+                            <p class="category-desc">小王子式的诗意寓言，治愈你的内心</p>
+                            <span class="category-link">进入 →</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于区域 -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 class="section-title">关于星球</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="images/magic-rose.jpg" alt="玫瑰">
+                        <div class="about-image-glow"></div>
+                    </div>
+                    <div class="about-text">
+                        <p class="about-quote">
+                            "你在你的玫瑰花上耗费的时间，使得你的玫瑰花变得如此重要。"
+                        </p>
+                        <p class="about-desc">
+                            这是一个情感故事星球，每一篇文章都用细腻的笔触，讲述那些关于爱、遗憾、成长与治愈的故事。
+                        </p>
+                        <p class="about-desc">
+                            这里没有哗众取宠，只有真诚的文字和温暖的陪伴。希望每一个来到这里的人，都能找到属于自己的那颗星星。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 情感小说页面 -->
+    <main id="page-novels" class="page">
+        <section class="category-page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← 返回首页</button>
+                
+                <div class="page-header">
+                    <div class="page-icon">📖</div>
+                    <h1 class="page-title">情感小说</h1>
+                    <p class="page-desc">细腻走心的情感故事，温暖每一个孤独的灵魂</p>
+                </div>
+                
+                <div class="articles-grid">
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">01</div>
+                        <div class="article-content">
+                            <h3 class="article-title">他从未爽约，只是换了一种方式等她</h3>
+                            <p class="article-excerpt">有些人离开了，却从未真正离开。他们只是换了一种方式，继续守候在你身边。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-09</span>
+                                <span class="article-tags">#遗憾 #等待 #爱情</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">02</div>
+                        <div class="article-content">
+                            <h3 class="article-title">她的影子爱上了别人</h3>
+                            <p class="article-excerpt">马尔克斯式的魔幻现实主义，讲述一个女人和她的影子之间荒诞又深情的故事。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#魔幻 #自我 #爱情</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">03</div>
+                        <div class="article-content">
+                            <h3 class="article-title">他把妻子的记忆种进了花园</h3>
+                            <p class="article-excerpt">如果记忆可以像花朵一样被种下，会开出什么样的故事？</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#记忆 #治愈 #失去</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">04</div>
+                        <div class="article-content">
+                            <h3 class="article-title">那个男人用雨做了一个人</h3>
+                            <p class="article-excerpt">欧·亨利式的结尾，讲述一个关于爱与失去的温柔故事。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#治愈 #奇迹 #爱情</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">05</div>
+                        <div class="article-content">
+                            <h3 class="article-title">他收到了自己葬礼的邀请函</h3>
+                            <p class="article-excerpt">卡夫卡式的荒诞寓言，探索身份与存在的哲学命题。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#卡夫卡 #荒诞 #存在</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">06</div>
+                        <div class="article-content">
+                            <h3 class="article-title">她把星星寄给了陌生人</h3>
+                            <p class="article-excerpt">有些话说不出口，就写在纸上吧。也许某天，会有一个人读到，然后轻轻说一句：谢谢你。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-21</span>
+                                <span class="article-tags">#治愈 #孤独 #连接</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">07</div>
+                        <div class="article-content">
+                            <h3 class="article-title">他买了一秒钟的时间</h3>
+                            <p class="article-excerpt">有些人用一辈子买一个遗憾，却发现那个遗憾本身就是答案。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-22</span>
+                                <span class="article-tags">#时间 #遗憾 #选择</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 电影赏评页面 -->
+    <main id="page-movies" class="page">
+        <section class="category-page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← 返回首页</button>
+                
+                <div class="page-header">
+                    <div class="page-icon">🎬</div>
+                    <h1 class="page-title">电影赏评</h1>
+                    <p class="page-desc">用小王子的视角，重新解读经典情感电影</p>
+                </div>
+                
+                <div class="articles-grid">
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">01</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《情书》：错过的告白，是一封寄往天堂的信</h3>
+                            <p class="article-excerpt">有些爱，错过了就是一辈子。但那些没说出口的话，依然会在某个地方回响。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#情书 #岩井俊二 #暗恋</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">02</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《花样年华》：那些没说出口的爱，都藏在这一刻</h3>
+                            <p class="article-excerpt">如果多一张船票，你会不会跟我一起走？</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#王家卫 #错过 #克制</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">03</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《甜蜜蜜》：漂泊的爱，终于在歌声里相遇</h3>
+                            <p class="article-excerpt">有些人，注定要绕一个大圈才能相遇。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#甜蜜蜜 #邓丽君 #漂泊</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">04</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《本杰明·巴顿奇事》：逆向的时间，顺向的爱</h3>
+                            <p class="article-excerpt">我们在错误的时间相遇，在正确的时间分离，但爱一直都在。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#返老还童 #时间 #命运</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">05</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《爱在黎明破晓前》：一夜的相遇，一生的回忆</h3>
+                            <p class="article-excerpt">有些相遇，短暂却永恒。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-10</span>
+                                <span class="article-tags">#爱在三部曲 #邂逅 #对话</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 文学品读页面 -->
+    <main id="page-literature" class="page">
+        <section class="category-page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← 返回首页</button>
+                
+                <div class="page-header">
+                    <div class="page-icon">📚</div>
+                    <h1 class="page-title">文学品读</h1>
+                    <p class="page-desc">品味经典文学作品中的情感哲思</p>
+                </div>
+                
+                <div class="articles-grid">
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">01</div>
+                        <div class="article-content">
+                            <h3 class="article-title">《穆斯林的葬礼》：两个家族三代人的爱与悲歌</h3>
+                            <p class="article-excerpt">一个家族的兴衰，三代人的爱恨，在时代的洪流中，爱情能否超越一切？</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-12</span>
+                                <span class="article-tags">#霍达 #家族 #时代</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 寓言童话页面 -->
+    <main id="page-fables" class="page">
+        <section class="category-page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← 返回首页</button>
+                
+                <div class="page-header">
+                    <div class="page-icon">✨</div>
+                    <h1 class="page-title">寓言童话</h1>
+                    <p class="page-desc">小王子式的诗意寓言，治愈你的内心</p>
+                </div>
+                
+                <div class="articles-grid">
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">01</div>
+                        <div class="article-content">
+                            <h3 class="article-title">不敢发光的星星</h3>
+                            <p class="article-excerpt">每一颗星星都有自己的光芒，哪怕它再微弱。献给所有觉得自己不够亮的人。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-24</span>
+                                <span class="article-tags">#童话 #治愈 #自我价值</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">02</div>
+                        <div class="article-content">
+                            <h3 class="article-title">星星会说话</h3>
+                            <p class="article-excerpt">如果你愿意倾听，星星会告诉你很多故事。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-23</span>
+                                <span class="article-tags">#童话 #倾听 #梦想</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                    
+                    <article class="article-card" onclick="window.open('https://mp.weixin.qq.com', '_blank')">
+                        <div class="article-number">03</div>
+                        <div class="article-content">
+                            <h3 class="article-title">收集声音的人</h3>
+                            <p class="article-excerpt">有一个老人，他收集世界上所有的声音，包括那些被遗忘的心声。</p>
+                            <div class="article-meta">
+                                <span class="article-date">2026-03-23</span>
+                                <span class="article-tags">#童话 #记忆 #倾听</span>
+                            </div>
+                        </div>
+                        <div class="article-arrow">→</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-icon">🌹</div>
+                <p class="footer-quote">"所有的大人都曾经是小孩，虽然，只有少数的人记得。"</p>
+                <p class="footer-author">— 安托万·德·圣埃克苏佩里《小王子》</p>
+                <div class="footer-divider"></div>
+                <p class="footer-wechat">微信公众号：小王子情感星球</p>
+                <p class="footer-copyright">© 2026 小王子情感星球 · 用心灵看世界</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
